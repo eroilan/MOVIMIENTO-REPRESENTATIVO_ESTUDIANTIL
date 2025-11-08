@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimiento Representativo Estudiantil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-blue: #00f7ff;
+            --bright-blue: #0099ff;
+            --light-blue: #00aaff;
+            --dark-blue: #0055cc;
+            --accent-blue: #003366;
+            --dark-bg: #000000;
+            --darker-bg: #050505;
+            --card-bg: #0a0a0a;
+            --text-light: #ffffff;
+            --text-gray: #cccccc;
+            --shadow-glow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            color: var(--text-light);
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 247, 255, 0.2);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--neon-blue);
+        }
+
+        .logo-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a:hover {
+            color: var(--neon-blue);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--neon-blue);
+            box-shadow: var(--shadow-glow);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 247, 255, 0.1), transparent);
+            animation: shimmer 8s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.7);
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            margin-bottom: 2rem;
+            color: var(--text-gray);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--bright-blue), var(--neon-blue));
+            color: var(--text-light);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--neon-blue), var(--bright-blue));
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 247, 255, 0.8);
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        section {
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--bright-blue), var(--neon-blue));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .about-content, .objective-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p, .objective-content p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+        }
+
+        .proposals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .proposal-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 247, 255, 0.1);
+            position: relative;
+        }
+
+        .proposal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 247, 255, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .proposal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 247, 255, 0.2);
+            border-color: rgba(0, 247, 255, 0.3);
+        }
+
+        .proposal-card:hover::before {
+            opacity: 1;
+        }
+
+        .proposal-header {
+            background: linear-gradient(90deg, var(--bright-blue), var(--neon-blue));
+            color: var(--text-light);
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proposal-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .proposal-card:hover .proposal-header::before {
+            transform: translateX(100%);
+        }
+
+        .proposal-body {
+            padding: 1.5rem;
+        }
+
+        .proposal-body ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .proposal-body li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-gray);
+        }
+
+        .proposal-body li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--light-blue);
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--light-blue);
+        }
+
+        .values {
+            background-color: var(--darker-bg);
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .values::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 247, 255, 0.05), transparent 70%);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-item {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 247, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 247, 255, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .value-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 247, 255, 0.2);
+            border-color: rgba(0, 247, 255, 0.3);
+        }
+
+        .value-item:hover::before {
+            opacity: 1;
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        footer {
+            background-color: var(--darker-bg);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+            border-top: 1px solid rgba(0, 247, 255, 0.2);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--neon-blue);
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--bright-blue), var(--neon-blue));
+            bottom: 0;
+            left: 0;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--neon-blue);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 247, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--neon-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px var(--neon-blue);
+            color: var(--dark-bg);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .proposals-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .logo-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Animaciones adicionales */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-users floating"></i>
+                    </div>
+                    <div>
+                        <div class="logo-text">Movimiento Representativo Estudiantil</div>
+                        <div class="logo-subtitle">Centro de Estudiantes 2026</div>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#quienes-somos">Quiénes Somos</a></li>
+                        <li><a href="#objetivo">Nuestro Objetivo</a></li>
+                        <li><a href="#propuestas">Propuestas</a></li>
+                        <li><a href="#valores">Valores</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 style="color: var(--neon-blue);">Centro de Estudiantes 2026</h1>
+            <p>Representando, acompañando y fortaleciendo la voz de todos los alumnos del colegio</p>
+            <a href="#propuestas" class="btn">Conoce Nuestras Propuestas</a>
+        </div>
+    </section>
+
+    <section id="quienes-somos">
+        <div class="container">
+            <h2 class="section-title">Quiénes Somos</h2>
+            <div class="about-content">
+                <p>El <strong style="color: var(--neon-blue);">Centro de Estudiantes 2026 (Movimiento Representativo Estudiantil)</strong> surge con el propósito de representar, acompañar y fortalecer la voz de todos los alumnos del colegio, desde un lugar de compromiso, responsabilidad y trabajo en comunidad.</p>
+                <p>Somos un grupo de estudiantes comprometidos con la mejora continua de nuestra institución educativa, trabajando en conjunto para crear un ambiente escolar más inclusivo, participativo y enriquecedor para todos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="objetivo" style="background-color: var(--darker-bg);">
+        <div class="container">
+            <h2 class="section-title">Nuestro Objetivo</h2>
+            <div class="objective-content">
+                <p>Nuestro objetivo principal es promover la participación activa, el compañerismo y el crecimiento personal de cada estudiante, reafirmando los valores cristianos que nos identifican como institución educativa: el respeto, la solidaridad, la empatía y el servicio.</p>
+                <p>A través de distintas propuestas y proyectos, buscamos guiar a los más chicos en su integración, escuchar las necesidades de cada curso y generar espacios donde todos puedan expresarse y formar parte.</p>
+                <p>Este centro pretende ser un punto de encuentro entre los estudiantes, los docentes y la institución, apostando por una escuela más participativa, inclusiva y consciente.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="propuestas">
+        <div class="container">
+            <h2 class="section-title">Nuestras Propuestas</h2>
+            <div class="proposals-grid">
+                <div class="proposal-card">
+                    <div class="proposal-header">
+                        <h3>Programa de Acompañamiento y Mentoría</h3>
+                    </div>
+                    <div class="proposal-body">
+                        <p><strong>"Entre Nosotros"</strong>: Acompañar a los alumnos de 1º año y 7º grado en su integración al colegio.</p>
+                        <ul>
+                            <li>Estudiantes de cursos superiores como mentores</li>
+                            <li>Guiar en la adaptación al entorno escolar</li>
+                            <li>Promover la convivencia y valores institucionales</li>
+                            <li>Fortalecer la integración entre estudiantes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="proposal-card">
+                    <div class="proposal-header">
+                        <h3>Cuidar la Casa Común</h3>
+                    </div>
+                    <div class="proposal-body">
+                        <p>Proyecto inspirado en <strong>Laudato SI</strong> para promover el cuidado del medio ambiente.</p>
+                        <ul>
+                            <li>Campañas ecológicas y solidarias</li>
+                            <li>Separación de residuos y reciclaje</li>
+                            <li>Recolección de tapitas</li>
+                            <li>Apadrinamiento de árboles o espacios verdes</li>
+                            <li>Promoción de la responsabilidad ambiental</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="proposal-card">
+                    <div class="proposal-header">
+                        <h3>Encuentros Intercolegiales</h3>
+                    </div>
+                    <div class="proposal-body">
+                        <p><strong>"Red de Centros"</strong>: Actividades con otros colegios para compartir experiencias y valores.</p>
+                        <ul>
+                            <li>Jornadas deportivas y culturales</li>
+                            <li>Actividades solidarias intercolegiales</li>
+                            <li>Intercambio de proyectos estudiantiles</li>
+                            <li>Fortalecimiento de la integración entre instituciones</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="proposal-card">
+                    <div class="proposal-header">
+                        <h3>Manos que Acompañan</h3>
+                    </div>
+                    <div class="proposal-body">
+                        <p>Acciones solidarias para fomentar la empatía y el compromiso social.</p>
+                        <ul>
+                            <li>Visitas y acompañamiento a geriátricos y hogares</li>
+                            <li>Actividades recreativas y donaciones</li>
+                            <li>Campañas de ayuda comunitaria</li>
+                            <li>Puesta en práctica del valor cristiano de servir al prójimo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="proposal-card">
+                    <div class="proposal-header">
+                        <h3>Feria Económica Escolar</h3>
+                    </div>
+                    <div class="proposal-body">
+                        <p>Espacio para aplicar conocimientos a través de actividades prácticas.</p>
+                        <ul>
+                            <li>Stands sobre contenidos de materias socioeconómicas</li>
+                            <li>Actividad práctica de venta de productos</li>
+                            <li>Compartir lo trabajado durante el año</li>
+                            <li>Reconocimiento al grupo con mejor presentación</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="proposal-card">
+                    <div class="proposal-header">
+                        <h3>Apoyo Psicopedagógico</h3>
+                    </div>
+                    <div class="proposal-body">
+                        <p>Propuesta de integración de un profesional psicopedagógico en la institución.</p>
+                        <ul>
+                            <li>Acompañamiento emocional y pedagógico</li>
+                            <li>Mejora de la convivencia escolar</li>
+                            <li>Fortalecimiento del bienestar estudiantil</li>
+                            <li>Mejora del rendimiento académico</li>
+                            <li>Ambiente educativo más saludable y colaborativo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="valores" class="values">
+        <div class="container">
+            <h2 class="section-title">Nuestros Valores</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Solidaridad</h3>
+                    <p>Apoyarnos mutuamente y trabajar juntos por el bien común de todos los estudiantes.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>Respeto</h3>
+                    <p>Valorar la diversidad de opiniones y tratar a todos con dignidad y consideración.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Empatía</h3>
+                    <p>Ponernos en el lugar del otro para comprender sus necesidades y perspectivas.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Servicio</h3>
+                    <p>Contribuir activamente al bienestar de nuestra comunidad educativa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Movimiento Representativo Estudiantil</h3>
+                    <p>Centro de Estudiantes 2026</p>
+                    <p>Representando, acompañando y fortaleciendo la voz de todos los alumnos.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#quienes-somos">Quiénes Somos</a></li>
+                        <li><a href="#objetivo">Nuestro Objetivo</a></li>
+                        <li><a href="#propuestas">Propuestas</a></li>
+                        <li><a href="#valores">Valores</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contacto@mre.edu</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Colegio San Miguel, Buenos Aires</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Movimiento Representativo Estudiantil. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+        // Smooth scrolling para los enlaces de navegación
+        document.querySelectorAll('nav a, .btn').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Cerrar menú móvil después de hacer clic
+                        if (mainNav.classList.contains('active')) {
+                            mainNav.classList.remove('active');
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
